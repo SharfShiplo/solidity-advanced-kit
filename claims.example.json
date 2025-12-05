@@ -1,0 +1,15 @@
+[
+  {
+    "address": "0x1234567890123456789012345678901234567890",
+    "amount": "1000"
+  },
+  {
+    "address": "0xabcdefabcdefabcdefabcdefabcdefabcdefabcd",
+    "amount": "2000"
+  },
+  {
+    "address": "0x9876543210987654321098765432109876543210",
+    "amount": "3000"
+  }
+]
+
