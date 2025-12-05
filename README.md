@@ -77,10 +77,11 @@ solidity-advanced-kit/
 │   ├── UPGRADE-SAFETY.md         # Upgrade guidelines
 │   ├── RBAC-DESIGN.md            # RBAC documentation
 │   ├── GAS-OPTIMIZATIONS.md      # Gas optimization guide
-│   └── MERKLE-AIRDROP.md         # Airdrop documentation
+│   ├── MERKLE-AIRDROP.md         # Airdrop documentation
+│   └── CI-CD-SETUP.md            # CI/CD setup guide
 └── .github/
     └── workflows/
-        └── test-and-lint.yml     # CI/CD pipeline
+        └── test-and-lint.yml     # CI/CD pipeline (disabled by default)
 ```
 
 ## 🚀 Quick Start
@@ -221,6 +222,20 @@ Run tests:
 ```bash
 npm test
 ```
+
+## 🔄 CI/CD (Optional)
+
+**Note**: CI/CD workflow is **disabled by default** to prevent automatic runs on forks.
+
+The repository includes a complete GitHub Actions workflow for automated testing, linting, and coverage reporting. To enable it:
+
+1. Uncomment the workflow file: `.github/workflows/test-and-lint.yml`
+2. Commit and push the changes
+3. CI/CD will run automatically on pushes and pull requests
+
+For detailed setup instructions, see [CI-CD-SETUP.md](docs/CI-CD-SETUP.md).
+
+**Why disabled?** Prevents forks from running CI/CD automatically, saving GitHub Actions minutes and avoiding potential failures without proper setup.
 
 ## 🔒 Security Considerations
 

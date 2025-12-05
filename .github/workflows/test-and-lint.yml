@@ -1,52 +1,76 @@
-name: Test and Lint
+# ============================================================================
+# CI/CD WORKFLOW - DISABLED
+# ============================================================================
+# This workflow is currently commented out to prevent GitHub Actions from
+# running automatically. This is useful for forks or when you want to
+# manually control when CI/CD runs.
+#
+# TO ENABLE CI/CD:
+# 1. Uncomment all lines below (remove the # at the start of each line)
+# 2. Commit and push the changes
+# 3. GitHub Actions will automatically run on pushes and pull requests
+#
+# The workflow will:
+# - Run on pushes to main/develop branches
+# - Run on pull requests to main/develop branches
+# - Compile all contracts
+# - Run linter (solhint)
+# - Run test suite
+# - Generate coverage reports
+# - Enforce 90% coverage threshold
+#
+# For more information, see: docs/CI-CD-SETUP.md
+# ============================================================================
 
-on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main, develop ]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Compile contracts
-        run: npm run compile
-
-      - name: Run linter
-        run: npm run lint
-
-      - name: Run tests
-        run: npm test
-
-      - name: Generate coverage
-        run: npm run test:coverage
-
-      - name: Check coverage threshold
-        run: |
-          COVERAGE=$(npm run test:coverage 2>&1 | grep -oP 'All files\s+\|\s+\d+\.\d+' | grep -oP '\d+\.\d+')
-          THRESHOLD=90
-          if (( $(echo "$COVERAGE < $THRESHOLD" | bc -l) )); then
-            echo "Coverage $COVERAGE% is below threshold $THRESHOLD%"
-            exit 1
-          fi
-          echo "Coverage $COVERAGE% meets threshold $THRESHOLD%"
-
-      - name: Upload coverage reports
-        uses: codecov/codecov-action@v3
-        with:
-          files: ./coverage/coverage.json
-          fail_ci_if_error: false
+# name: Test and Lint
+#
+# on:
+#   push:
+#     branches: [ main, develop ]
+#   pull_request:
+#     branches: [ main, develop ]
+#
+# jobs:
+#   test:
+#     runs-on: ubuntu-latest
+#
+#     steps:
+#       - uses: actions/checkout@v3
+#
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v3
+#         with:
+#           node-version: '18'
+#           cache: 'npm'
+#
+#       - name: Install dependencies
+#         run: npm ci
+#
+#       - name: Compile contracts
+#         run: npm run compile
+#
+#       - name: Run linter
+#         run: npm run lint
+#
+#       - name: Run tests
+#         run: npm test
+#
+#       - name: Generate coverage
+#         run: npm run test:coverage
+#
+#       - name: Check coverage threshold
+#         run: |
+#           COVERAGE=$(npm run test:coverage 2>&1 | grep -oP 'All files\s+\|\s+\d+\.\d+' | grep -oP '\d+\.\d+')
+#           THRESHOLD=90
+#           if (( $(echo "$COVERAGE < $THRESHOLD" | bc -l) )); then
+#             echo "Coverage $COVERAGE% is below threshold $THRESHOLD%"
+#             exit 1
+#           fi
+#           echo "Coverage $COVERAGE% meets threshold $THRESHOLD%"
+#
+#       - name: Upload coverage reports
+#         uses: codecov/codecov-action@v3
+#         with:
+#           files: ./coverage/coverage.json
+#           fail_ci_if_error: false
 
